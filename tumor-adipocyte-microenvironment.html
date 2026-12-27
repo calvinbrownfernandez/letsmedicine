@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How excess body fat reprograms adipose tissue, fuels tumor metabolism, suppresses immunity, and drives metastasis inside the tumor–adipocyte microenvironment.">
+  <title>How Excess Body Fat Fuels Cancer | Let’s Medicine</title>
+  <style>
+    body {
+      margin: 0;
+      background: #faf8f3;
+      color: #222b29;
+      font: 1.125rem/1.75 Georgia, serif;
+      overflow-x: clip;
+    }
+    main {
+      max-width: 43rem;
+      margin: auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    nav, .byline, summary, .sim-controls, .lab-callout, .sim-note {
+      font: 1rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    header { margin: 3rem 0 2rem; }
+    h1, h2 { line-height: 1.15; }
+    h1 {
+      font-size: clamp(2.15rem, 5.2vw, 3.25rem);
+      margin: 0 0 1rem;
+    }
+    h2 { font-size: 1.85rem; margin-top: 2.5rem; }
+    a { color: #741328; text-underline-offset: .15em; }
+    ul { padding-left: 1.35rem; }
+    li { margin-bottom: .65rem; }
+
+    /* Interactive 3D Tumor-Adipocyte Model Figure */
+    .sim-figure {
+      margin: 2.25rem 0;
+      width: min(54rem, calc(100vw - 2.5rem));
+      margin-left: 50%;
+      transform: translateX(-50%);
+    }
+    .sim-stage {
+      border: 1px solid #d8d5d1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #060c17;
+      box-shadow: 0 12px 32px rgba(34, 43, 41, 0.12);
+    }
+    .sim-stage iframe {
+      display: block;
+      width: 100%;
+      height: clamp(390px, 60vh, 540px);
+      border: 0;
+      background: #060c17;
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .75rem .9rem;
+      background: #f3efe6;
+      border-top: 1px solid #d8d5d1;
+      font-size: .88rem;
+    }
+    .sim-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      align-items: center;
+    }
+    .sim-btn {
+      appearance: none;
+      border: 1px solid #c9c3b8;
+      background: #fffdf9;
+      color: #222b29;
+      font: 600 .82rem/1.2 system-ui, -apple-system, sans-serif;
+      padding: .42rem .72rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .sim-btn:hover {
+      border-color: #741328;
+      color: #741328;
+    }
+    .sim-btn.active {
+      background: #741328;
+      border-color: #741328;
+      color: #fff;
+    }
+    .sim-btn.action {
+      background: #fff;
+      border-color: #741328;
+      color: #741328;
+    }
+    .sim-btn.action:hover {
+      background: #741328;
+      color: #fff;
+    }
+    .sim-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .55rem .9rem;
+      background: #faf8f3;
+      border-top: 1px solid #e4dfd6;
+      font-size: .85rem;
+      color: #4c4a48;
+    }
+    .sim-return-btn {
+      display: none;
+      appearance: none;
+      border: 0;
+      background: none;
+      padding: 0;
+      color: #741328;
+      font: 600 .84rem/1.2 system-ui, -apple-system, sans-serif;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: .15em;
+    }
+    .sim-return-btn.visible {
+      display: inline;
+    }
+    figcaption {
+      font-size: .95rem;
+      line-height: 1.55;
+      color: #4c4a48;
+      margin-top: .75rem;
+    }
+
+    /* Inline Essay-to-Simulation Prompts */
+    .lab-callout {
+      margin: 1.65rem 0;
+      padding: .9rem 1.1rem;
+      background: #f3efe6;
+      border-left: 3px solid #741328;
+      border-radius: 0 6px 6px 0;
+      font-size: .94rem;
+    }
+    .lab-callout p {
+      margin: 0 0 .6rem;
+      color: #222b29;
+    }
+
+    details {
+      margin-top: 2.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid #d8d5d1;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { font-size: .95rem; overflow-wrap: anywhere; }
+    .attribution-note {
+      margin-top: 1.25rem;
+      padding-top: .85rem;
+      border-top: 1px solid #e4dfd6;
+      font-size: .88rem;
+      color: #5d5a59;
+    }
+
+    @media (max-width: 650px) {
+      .sim-controls {
+        padding: .65rem;
+      }
+      .sim-stage iframe {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="./index.html">← Back to Let’s Medicine</a></nav>
+
+    <article>
+      <header>
+        <h1>How Excess Body Fat Fuels Cancer: Inside the Tumor–Adipocyte Microenvironment</h1>
+        <p class="byline">By Calvin Zion Brown Fernandez</p>
+      </header>
+
+      <p>Most people think of body fat as passive storage—extra calories sitting around waiting to be burned. Biologically, that is completely wrong. Adipose tissue is an active endocrine organ. It pumps out hormones, immune signals, and metabolic fuel all day long.</p>
+
+      <p>When body fat expands to unhealthy levels, that organ starts to malfunction. Across large population studies, high body mass index (BMI) is linked to an increased risk of at least 13 to 19 different cancers, including postmenopausal breast, endometrial, colorectal, liver, kidney, and pancreatic cancer.</p>
+
+      <figure class="sim-figure" id="sim-figure">
+        <div class="sim-stage">
+          <iframe
+            id="fatSimFrame"
+            title="Interactive 3D Tumor–Adipocyte Microenvironment Simulation"
+            src="./fat-cell-simulation/index.html?embed=1&preset=microenvironment"
+            loading="eager"
+            allowfullscreen>
+          </iframe>
+
+          <div class="sim-controls" role="toolbar" aria-label="3D simulation presets and controls">
+            <div class="sim-btn-group" id="presetGroup">
+              <button type="button" class="sim-btn active" data-preset="microenvironment">Direct Contact</button>
+              <button type="button" class="sim-btn" data-preset="healthy">Healthy Fat</button>
+              <button type="button" class="sim-btn" data-preset="caa_hijack">1. CAA Lipolysis</button>
+              <button type="button" class="sim-btn" data-preset="tissue_context">4. Vessels &amp; ECM</button>
+              <button type="button" class="sim-btn" data-preset="metastasis_body">4. Body Metastasis</button>
+            </div>
+            <div class="sim-btn-group">
+              <button type="button" class="sim-btn action" id="injectCellBtn">+ Inject Cancer Cell</button>
+              <button type="button" class="sim-btn" id="stepCycleBtn">Step 10s Cycle</button>
+              <button type="button" class="sim-btn" id="resetModelBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="sim-note">
+            <span id="simGuideNote"><strong>Direct Contact View:</strong> Spiky crimson malignant cells sit directly against surrounding golden white adipocytes inside subcutaneous fat tissue. Click any cell to inspect it.</span>
+            <button type="button" class="sim-return-btn" id="simReturnBtn">↓ Return to section</button>
+          </div>
+        </div>
+        <figcaption>
+          Interactive 3D tumor–adipocyte microenvironment model: spiky crimson–magenta cancer cells sit in direct physical contact with surrounding golden triglyceride-filled white adipocytes inside human adipose tissue. Drag to orbit, click inside the model to scroll-zoom from the ~95 µm cells out to all 12 human fat depots, or click any cell to inspect its lipid stress and mitotic cycle.
+        </figcaption>
+      </figure>
+
+      <p>Looking at cancer cells sitting directly inside fat tissue makes the problem obvious. Tumors do not grow in isolation. They hijack the cells around them, and fat cells happen to be some of the most cooperative neighbors a cancer cell could ask for.</p>
+
+      <h2 id="section-1">1. The Cellular Hijack: Cancer-Associated Adipocytes (CAAs)</h2>
+
+      <p>When cancer cells invade fat-rich tissue, they immediately start sending chemical signals to the nearby fat cells (adipocytes). Those signals reprogram normal fat cells into what researchers call cancer-associated adipocytes (CAAs).</p>
+
+      <p>Once reprogrammed, CAAs shrink, lose their normal lipid stores, and start acting like a private supply line for the tumor:</p>
+
+      <ul>
+        <li><strong>Direct Fuel Transfer:</strong> CAAs break down their stored fat through lipolysis and dump free fatty acids (FFAs) directly into the tumor microenvironment.</li>
+        <li><strong>The CD36 Pipeline:</strong> Metastatic cancer cells ramp up a surface protein called CD36, which acts like a vacuum for those fatty acids. The cancer cells burn those lipids via β-oxidation to generate massive amounts of energy and build new cell membranes so they can divide and migrate.</li>
+        <li><strong>Shape-Shifting:</strong> After prolonged exposure to cancer cells, some adipocytes lose their lipids completely and transform into fibroblast-like cells, adding to the pool of cancer-associated fibroblasts (CAFs) that physically help tumors invade surrounding tissue.</li>
+      </ul>
+
+      <div class="lab-callout">
+        <p><strong>Explore Section 1 in the 3D Model:</strong> Watch Stage III tumor cells induce lipolytic stress on adjacent adipocytes—shrinking and browning their triglyceride stores as fuel is siphoned away.</p>
+        <div class="sim-btn-group">
+          <button type="button" class="sim-btn action" data-jump-preset="caa_hijack" data-return-target="section-1">Load CAA Lipolysis &amp; Lipid Shrinkage ↑</button>
+          <button type="button" class="sim-btn" data-jump-inject="3" data-return-target="section-1">+ Add Stage 3 Invasive Cell ↑</button>
+        </div>
+      </div>
+
+      <h2 id="section-2">2. Chronic Low-Grade Inflammation and Immune Exhaustion</h2>
+
+      <p>Healthy fat tissue has a balanced mix of immune cells. As fat cells swell and outgrow their space, they get stressed and die, triggering a constant, low-grade inflammatory response.</p>
+
+      <p>Pro-inflammatory M1 macrophages flood into the adipose tissue. Together with stressed fat cells, they release a steady stream of inflammatory cytokines—specifically IL-6, TNF-α, and IL-1β. At the same time, the balance of fat-derived hormones (adipokines) flips in the wrong direction:</p>
+
+      <ul>
+        <li><strong>Leptin goes up:</strong> High leptin levels push cell proliferation, survival, and metastasis.</li>
+        <li><strong>Adiponectin goes down:</strong> Adiponectin normally acts as an anti-inflammatory, anti-tumor brake. Obesity drops it.</li>
+      </ul>
+
+      <p>Worse, this lipid-heavy, inflamed environment actively blinds the immune system. Excess fat impairs natural killer (NK) cells, reducing their ability to destroy abnormal cells. It also drives CD8<sup>+</sup> cytotoxic T-cells into exhaustion while recruiting myeloid-derived suppressor cells (MDSCs) that shut down anti-tumor immunity.</p>
+
+      <h2 id="section-3">3. Insulin, IGF-1, and Estrogen on Overdrive</h2>
+
+      <p>Excess adipose tissue disrupts systemic hormones in ways that directly tell cells to keep dividing and stop dying.</p>
+
+      <ul>
+        <li><strong>Insulin and IGF-1:</strong> Obesity frequently leads to insulin resistance, which forces the pancreas to pump out extra insulin (hyperinsulinemia). Insulin is not just about blood sugar—it is a potent survival signal that inhibits apoptosis (programmed cell death). High insulin also increases levels of insulin-like growth factor-1 (IGF-1). Both activate the PI3K/Akt/mTOR signaling pathway, a master switch that tells cancer cells to grow, divide, and reprogram their metabolism.</li>
+        <li><strong>Estrogen:</strong> Adipose tissue produces an enzyme called aromatase, which converts other hormones into estrogen. In postmenopausal women, fat tissue becomes the primary source of estrogen in the body. More fat means more aromatase and higher estrogen levels, which bind to estrogen receptors in breast, endometrial, and ovarian tissues and drive unchecked cell division.</li>
+      </ul>
+
+      <h2 id="section-4">4. Hypoxia, Messy Blood Vessels, and Metastasis</h2>
+
+      <p>When fat tissue expands rapidly, it outgrows its blood supply. That creates pockets of low oxygen, a state called hypoxia.</p>
+
+      <p>Hypoxia flips on hypoxia-inducible factors (HIFs). HIFs trigger angiogenesis—the growth of new blood vessels—to bring oxygen and nutrients to the area. The problem is that these new vessels are leaky and disorganized, which actually helps tumor cells slip into the bloodstream.</p>
+
+      <p>Low oxygen and chronic inflammation also remodel the extracellular matrix (ECM), making the tissue stiffer and easier for tumors to grip and crawl through. Combined with HIF signaling, this pushes cancer cells through epithelial–mesenchymal transition (EMT)—the biological process that turns stationary tumor cells into mobile, invasive cells capable of spreading to distant organs like the liver and lungs.</p>
+
+      <div class="lab-callout">
+        <p><strong>Explore Section 4 in the 3D Model:</strong> Inspect the local micro-capillary vessel and ECM collagen fibers surrounding the tumor–adipocyte cluster, or zoom out to watch Stage IV cancer spread across the body’s fat depots.</p>
+        <div class="sim-btn-group">
+          <button type="button" class="sim-btn action" data-jump-preset="tissue_context" data-return-target="section-4">View Capillary &amp; ECM Fibers ↑</button>
+          <button type="button" class="sim-btn" data-jump-preset="metastasis_body" data-return-target="section-4">Watch Stage 4 Spread Across Body Depots ↑</button>
+        </div>
+      </div>
+
+      <details id="references" open>
+        <summary>References and further reading</summary>
+
+        <p id="pmc6374176">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6374176/">The obese adipose tissue microenvironment in cancer development</a> (<em>Nature Reviews Cancer</em> / PMC6374176).
+          <strong>What it covers:</strong> A foundational review of how obese adipose tissue alters tumor biology at the cellular level. It also breaks down the limits of BMI as a metric (like metabolically healthy obesity vs. metabolically obese normal-weight individuals) and discusses how weight loss affects inflammatory markers.
+        </p>
+
+        <p id="pmc13204540">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13204540/">Understanding the Interplay Between Obesity and Cancer</a> (PMC13204540).
+          <strong>What it covers:</strong> Connects obesity directly to tumor progression and metastasis. It details hypoxia-inducible factors (HIFs), ECM remodeling, epithelial–mesenchymal transition (EMT), and how metastatic cancer cells use the CD36 transporter to pull lipids from adipocytes for β-oxidation.
+        </p>
+
+        <p id="pmc12884606">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12884606/">Obesity and Cancer: Mechanisms, Epidemiological Evidence...</a> (PMC12884606).
+          <strong>What it covers:</strong> Breaks down the four main systemic pathways linking excess fat to cancer: insulin resistance/IGF-1 (PI3K/Akt/mTOR), chronic inflammation (M1 macrophages, IL-6, TNF-α, leptin/adiponectin), impaired anti-tumor immunity (exhausted CD8<sup>+</sup> T-cells and suppressed NK cells), and hormonal shifts (estrogen and CCK).
+        </p>
+
+        <p id="pmc13503891">
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13503891/">Cancer-associated adipocytes: metabolic reprogramming, crosstalk</a> (PMC13503891).
+          <strong>What it covers:</strong> Focuses specifically on the direct cell-to-cell interaction shown in the 3D model—how tumors reprogram nearby fat cells into cancer-associated adipocytes (CAAs), how CAAs supply free fatty acids and shift their own glucose metabolism, and how they contribute to treatment resistance.
+        </p>
+
+        <p class="attribution-note">
+          <strong>3D Anatomical Model Attribution:</strong> Anatomy adapted from BodyParts3D © The Database Center for Life Science (CC BY 4.0) via <a href="https://github.com/MervinR07/open-anatomy-3d">open-anatomy-3d</a> (CC BY 4.0). <a href="./fat-cell-simulation/index.html" target="_blank" rel="noopener">Open full-screen 3D simulation</a> · <a href="./fat-cell-simulation/ATTRIBUTION.md">Attribution details</a>.
+        </p>
+      </details>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const frame = document.getElementById('fatSimFrame');
+      const simFigure = document.getElementById('sim-figure');
+      const presetButtons = document.querySelectorAll('[data-preset]');
+      const guideNote = document.getElementById('simGuideNote');
+      const returnBtn = document.getElementById('simReturnBtn');
+
+      const PRESET_NOTES = {
+        microenvironment: '<strong>Direct Contact View:</strong> Spiky crimson malignant cells sit directly against surrounding golden white adipocytes inside subcutaneous fat tissue. Click any cell to inspect it.',
+        healthy: '<strong>Healthy Fat Baseline:</strong> Normal unilocular white adipocytes store large golden triglyceride droplets with flattened peripheral nuclei.',
+        caa_hijack: '<strong>CAA Lipolysis &amp; Shrinkage:</strong> Nearby adipocytes experience lipolytic stress from invading Stage III cancer cells—shrinking and browning as they release fatty acids.',
+        tissue_context: '<strong>Micro-Capillary &amp; ECM View:</strong> Surrounding adipocytes stream in around the local capillary vessel and ECM collagen scaffold as tumor cells invade.',
+        metastasis_body: '<strong>Systemic Stage IV Metastasis:</strong> Cancer cells spread across all 12 anatomical fat depots. Click any golden fat depot on the body to zoom into its cells.'
+      };
+
+      let returnTargetId = null;
+      let pendingMessages = [];
+      let simReady = false;
+
+      function postToSim(payload) {
+        if (!frame || !frame.contentWindow) return;
+        if (!simReady) {
+          pendingMessages.push(payload);
+          return;
+        }
+        frame.contentWindow.postMessage(payload, '*');
+      }
+
+      window.addEventListener('message', (event) => {
+        if (!event.data || typeof event.data !== 'object') return;
+        if (event.data.type === 'fatSimReady') {
+          simReady = true;
+          while (pendingMessages.length > 0) {
+            frame.contentWindow.postMessage(pendingMessages.shift(), '*');
+          }
+        } else if (event.data.type === 'fatSimPresetApplied') {
+          syncActivePreset(event.data.preset);
+        }
+      });
+
+      frame.addEventListener('load', () => {
+        if (frame.contentWindow) {
+          frame.contentWindow.postMessage({ type: 'ping' }, '*');
+        }
+      });
+
+      function syncActivePreset(presetId) {
+        presetButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.preset === presetId);
+        });
+        if (PRESET_NOTES[presetId]) {
+          guideNote.innerHTML = PRESET_NOTES[presetId];
+        }
+      }
+
+      function selectPreset(presetId, fromSectionId) {
+        syncActivePreset(presetId);
+        postToSim({ type: 'setPreset', preset: presetId });
+        if (fromSectionId) {
+          returnTargetId = fromSectionId;
+          returnBtn.classList.add('visible');
+          simFigure.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectPreset(btn.dataset.preset, null);
+        });
+      });
+
+      document.querySelectorAll('[data-jump-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectPreset(btn.dataset.jumpPreset, btn.dataset.returnTarget || null);
+        });
+      });
+
+      document.querySelectorAll('[data-jump-inject]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stage = Number(btn.dataset.jumpInject) || 3;
+          postToSim({ type: 'injectCancer', stage, count: 1 });
+          returnTargetId = btn.dataset.returnTarget || null;
+          if (returnTargetId) returnBtn.classList.add('visible');
+          simFigure.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      document.getElementById('injectCellBtn').addEventListener('click', () => {
+        postToSim({ type: 'injectCancer', stage: 2, count: 1 });
+      });
+
+      document.getElementById('stepCycleBtn').addEventListener('click', () => {
+        postToSim({ type: 'stepCycle' });
+      });
+
+      document.getElementById('resetModelBtn').addEventListener('click', () => {
+        syncActivePreset('microenvironment');
+        postToSim({ type: 'reset' });
+      });
+
+      returnBtn.addEventListener('click', () => {
+        if (!returnTargetId) return;
+        const targetEl = document.getElementById(returnTargetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        returnBtn.classList.remove('visible');
+      });
+    })();
+  </script>
+</body>
+</html>

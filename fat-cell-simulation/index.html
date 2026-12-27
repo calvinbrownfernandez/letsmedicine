@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Human Adipose Tissue &amp; Cancer Microenvironment 3D Simulation</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.min.js",
+            "three/addons/": "./vendor/three/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="viewport"></div>
+    <div id="labelOverlay"></div>
+
+    <!-- Top-Left Live Telemetry -->
+    <aside class="hud-panel telemetry-card">
+        <div class="subject-header">
+            <div>
+                <div class="subject-title">55-Year-Old Black Male (Medical)</div>
+                <div class="subject-sub" id="activeDepotSubtitle">Stomach Subcutaneous Fat Depot</div>
+            </div>
+            <span class="live-badge">Fat Highlighted</span>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label"><span class="dot dot-amber"></span>Body Fat Reserve</div>
+                <div class="stat-value" id="virtualFatStat">266,000</div>
+                <div class="stat-sub" id="streamedFatStat">10 loaded locally</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label"><span class="dot dot-crimson"></span>Cancer Cells</div>
+                <div class="stat-value" id="cancerCountStat">0</div>
+                <div class="stat-sub" id="cancerSubStat">No tumor cells</div>
+            </div>
+        </div>
+
+        <div class="cancer-stages-row" id="cancerStagesRow">
+            <div class="stage-mini"><span>Stage 1</span><strong id="stage1Stat">0</strong></div>
+            <div class="stage-mini"><span>Stage 2</span><strong id="stage2Stat">0</strong></div>
+            <div class="stage-mini"><span>Stage 3</span><strong id="stage3Stat">0</strong></div>
+            <div class="stage-mini"><span>Stage 4</span><strong id="stage4Stat">0</strong></div>
+        </div>
+
+        <div class="cycle-row">
+            <div class="cycle-ring-wrap">
+                <svg width="42" height="42" viewBox="0 0 42 42">
+                    <circle cx="21" cy="21" r="17" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3.5" />
+                    <circle id="cycleProgressCircle" cx="21" cy="21" r="17" fill="none" stroke="#57d8ff"
+                            stroke-width="3.5" stroke-linecap="round"
+                            stroke-dasharray="106.81" stroke-dashoffset="0" />
+                </svg>
+                <div class="cycle-ring-text" id="cycleCountdownText">10s</div>
+            </div>
+            <div class="cycle-info">
+                <div class="cycle-title">10s Lifecycle Cycle</div>
+                <div class="cycle-delta" id="cycleDeltaText">Auto division &amp; apoptosis active</div>
+            </div>
+            <div class="cycle-actions">
+                <button class="icon-btn" id="togglePauseBtn" title="Pause or resume 10s lifecycle">Pause</button>
+                <button class="icon-btn" id="triggerCycleBtn" title="Run a division & death cycle now">Step</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Compact Top-Right Embed Toolbar (only visible in ?embed=1) -->
+    <div class="hud-panel embed-quick-bar" id="embedQuickBar">
+        <button class="icon-btn" id="embedZoomInBtn" title="Zoom in closer">+</button>
+        <button class="icon-btn" id="embedZoomOutBtn" title="Zoom out">−</button>
+        <button class="icon-btn" id="embedViewToggleBtn" title="Toggle microscopic cells and full-body depots">Full Body</button>
+        <button class="icon-btn active" id="embedLabelsBtn" title="Toggle organelle labels">Labels</button>
+        <a class="icon-btn embed-open-link" href="./index.html" target="_blank" rel="noopener" title="Open full-screen 3D lab">Full Lab ↗</a>
+    </div>
+
+    <!-- Right-Side Simulation Controls -->
+    <aside class="hud-panel controls-dock">
+        <div class="dock-section">
+            <div class="section-heading">
+                <span>Introduce Cancer Cells</span>
+                <span style="color: #ff5786; font-size: 10.5px;">Stages 1–4</span>
+            </div>
+            <div class="stage-pills" id="stageSelector">
+                <button class="stage-pill active" data-stage="1">Stage 1</button>
+                <button class="stage-pill" data-stage="2">Stage 2</button>
+                <button class="stage-pill" data-stage="3">Stage 3</button>
+                <button class="stage-pill" data-stage="4">Stage 4</button>
+            </div>
+            <div class="stage-desc" id="stageDesc">
+                <strong>Stage 1 (Localized):</strong> Spiky tumor micro-nodule with enlarged multi-lobed nucleus (~22% div / ~5% die every 10s).
+            </div>
+            <div class="input-action-row">
+                <input
+                    id="cancerCountInput"
+                    class="count-input"
+                    type="number"
+                    min="1"
+                    max="45000"
+                    step="1"
+                    value="1"
+                    aria-label="Number of cancer cells to add"
+                />
+                <button id="addCancerBtn" class="action-btn btn-cancer">+ Add 1 Stage 1 Cancer Cell</button>
+            </div>
+            <button id="focusCancerBtn" class="secondary-btn full-width" style="margin-top: 7px; display: none;">
+                Zoom to Injected Cancer Cluster
+            </button>
+        </div>
+
+        <div class="dock-section">
+            <div class="section-heading">
+                <span>Explore Body Fat Deposits</span>
+                <span style="color: var(--amber); font-size: 10.5px;">Streamed</span>
+            </div>
+            <div class="depot-grid" id="depotQuickGrid">
+                <button class="depot-chip active" data-depot="stomach_subq">Stomach</button>
+                <button class="depot-chip" data-depot="stomach_visceral">Visceral</button>
+                <button class="depot-chip" data-depot="flank_left">Flanks</button>
+                <button class="depot-chip" data-depot="chest_fat">Chest</button>
+                <button class="depot-chip" data-depot="thigh_left">Thighs</button>
+                <button class="depot-chip" data-depot="gluteal_left">Hips / Back</button>
+            </div>
+            <div class="hint-note">
+                Click or scroll over any highlighted golden region on the body to stream and zoom into its local fat cells.
+            </div>
+        </div>
+
+        <div class="dock-section">
+            <div class="section-heading">
+                <span>Camera &amp; Cell Anatomy</span>
+            </div>
+            <div class="view-grid">
+                <button id="zoomMicroBtn" class="secondary-btn active">10-Cell Zoom</button>
+                <button id="zoomBodyBtn" class="secondary-btn">Full Body View</button>
+                <button id="toggleLabelsBtn" class="secondary-btn active">Cell Labels</button>
+                <button id="resetSimBtn" class="secondary-btn">Reset Simulation</button>
+            </div>
+            <div class="hint-note">
+                Cells are microscopic relative to the 1.78m subject; scroll deep into any fat deposit to resolve individual adipocytes.
+            </div>
+        </div>
+    </aside>
+
+    <!-- Bottom-Left Scale Pill & Selected Cell Inspector -->
+    <div class="bottom-left">
+        <div class="inspector-card" id="inspectorCard">
+            <div class="inspector-header">
+                <span class="inspector-title" id="inspectorTitle">White Adipocyte</span>
+                <button class="inspector-close" id="inspectorCloseBtn" aria-label="Close inspector">&times;</button>
+            </div>
+            <div class="inspector-meta" id="inspectorMeta"></div>
+            <div class="inspector-desc" id="inspectorDesc"></div>
+        </div>
+        <div class="scale-pill" id="scalePill">
+            <span class="dot dot-amber"></span>
+            <span id="scaleText"><strong>Microscopic View</strong> · ~95 µm adipocytes · Click any cell to inspect</span>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
